@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دار العود - Dar Al Oud</title>
+<style>
+:root{--bg:#141021;--card:#211a35;--fg:#f3eefc;--muted:#b3a8cc;--gold:#e0b861;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Tahoma,sans-serif;line-height:1.7}
+main{max-width:520px;margin:auto;padding:16px 16px 90px}
+h1{font-size:2.5rem;color:var(--gold);margin:8px 0}h2{color:var(--gold);margin-top:32px}
+.hero{text-align:center;padding:16px 0}
+.p{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
+.p svg{flex:none}.p div{flex:1;min-width:0}.p small{display:block;color:var(--muted)}.p b{color:var(--gold);white-space:nowrap}
+button{font:inherit;background:var(--gold);color:#1c1405;border:0;border-radius:24px;padding:9px 20px}
+.wa{position:fixed;bottom:16px;inset-inline-end:16px}
+footer{text-align:center;color:var(--muted);margin-top:30px}
+</style>
+<main>
+<button id="lang"></button>
+<section class="hero"><h1 data-t="name"></h1><p data-t="hello"></p><button id="go" data-t="see"></button></section>
+<h2 id="list" data-t="ours"></h2><div id="items"></div>
+<h2 data-t="visit"></h2><p data-t="info"></p>
+<footer><p data-t="foot"></p></footer>
+</main>
+<button class="wa" id="wa"></button>
+<script>
+const T={ar:{name:"دار العود",hello:"عطور شرقية تبقى وياك طول اليوم.",see:"شوف العطور",ours:"عطورنا",visit:"زورنا",info:"كل يوم من 10 ص إلى 10 م - شارع تجريبي، دبي",foot:"نموذج تجريبي - الأسعار والرقم للعرض فقط",wa:"واتساب",btn:"English",cur:"د.إ"},
+en:{name:"Dar Al Oud",hello:"Oriental perfumes that stay with you all day.",see:"See perfumes",ours:"Our perfumes",visit:"Visit us",info:"Every day 10 am to 10 pm - Sample Street, Dubai",foot:"Demo - prices and number are examples",wa:"WhatsApp",btn:"العربية",cur:"AED"}};
+const P=[["#b9772f","عود ملكي","Royal Oud","عود وعنبر","Oud and amber",220],["#c25b7a","ورد الطائف","Taif Rose","ورد ومسك","Rose and musk",160],["#4f8fa8","نسيم البحر","Sea Breeze","حمضيات ومنعش","Fresh citrus",120],["#8a6bc4","ليل","Layl","فانيليا وخشب الصندل","Vanilla and sandalwood",180]];
+let l="ar",num=false;
+const $=i=>document.getElementById(i);
+function draw(){const t=T[l],a=l==="ar";
+document.documentElement.lang=l;document.documentElement.dir=a?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+$("lang").textContent=t.btn;$("wa").textContent=num?"+971 50 000 0000":t.wa;
+$("items").innerHTML=P.map(p=>`<div class="p"><svg width="44" height="60" viewBox="0 0 44 60"><rect x="15" y="2" width="14" height="12" rx="2" fill="#e0b861"/><rect x="4" y="16" width="36" height="42" rx="10" fill="${p[0]}"/></svg><div>${p[a?1:2]}<small>${p[a?3:4]}</small></div><b>${p[5]} ${t.cur}</b></div>`).join("")}
+$("lang").onclick=()=>{l=l==="ar"?"en":"ar";draw()};
+$("go").onclick=()=>$("list").scrollIntoView({behavior:"smooth"});
+$("wa").onclick=()=>{num=!num;draw()};
+draw();
+</script>
